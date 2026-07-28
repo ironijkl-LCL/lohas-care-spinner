@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>樂活指尖輪盤 - 探索健康生活！</title>
+<style>
+    :root {
+        --primary-blue: #1e88e5;
+        --secondary-blue: #bbdefb;
+        --lohas-green: #66bb6a;
+        --lohas-orange: #ffa726;
+        --lohas-yellow: #fff176;
+        --lohas-purple: #ba68c8;
+        --text-dark: #333;
+        --bg-color: #f4f6f9;
+        --card-bg: #ffffff;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* 頂部標題 */
+    .header {
+        width: 100%;
+        max-width: 800px;
+        text-align: center;
+        margin-bottom: 20px;
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .header h1 {
+        color: var(--primary-blue);
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    .header p {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    /* 輪盤遊戲區域 */
+    .game-area {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* 圓形輪盤 */
+    .wheel {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        position: relative;
+        overflow: hidden;
+        border: 5px solid #fff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: transform 3s ease-out; /* 旋轉動畫 */
+    }
+
+    /* 輪盤分區 (使用多個圓錐漸變模擬) */
+    .wheel-inner {
+        width: 100%;
+        height: 100%;
+        background: conic-gradient(
+            var(--lohas-green) 0deg 60deg,
+            var(--lohas-orange) 60deg 120deg,
+            var(--lohas-yellow) 120deg 180deg,
+            var(--lohas-purple) 180deg 240deg,
+            var(--primary-blue) 240deg 300deg,
+            #ef5350 300deg 360deg
+        );
+    }
+
+    /* 中央指針 (固定不動) */
+    .pointer {
+        position: absolute;
+        top: -15px; /* 指針在上方 */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 15px solid transparent;
+        border-right: 15px solid transparent;
+        border-top: 30px solid #ef5350; /* 指針顏色 */
+        z-index: 10;
+    }
+
+    /* 中央按鈕 */
+    .center-button {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: #fff;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: var(--primary-blue);
+        cursor: pointer;
+        border: none;
+        font-size: 1.1rem;
+        z-index: 11;
+        transition: transform 0.1s;
+    }
+
+    .center-button:active {
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    /* 結果顯示區域 */
+    .result-display {
+        width: 100%;
+        max-width: 600px;
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        text-align: center;
+        margin-bottom: 20px;
+        border: 2px solid var(--border-color);
+        display: none; /* 預設隱藏 */
+    }
+
+    .result-title {
+        font-weight: bold;
+        color: var(--primary-blue);
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .result-content {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+    }
+
+    /* 功能說明區 (參考原圖結構) */
+    .info-panel {
+        width: 100%;
+        max-width: 800px;
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .info-title {
+        font-weight: bold;
+        color: white;
+        background: var(--primary-blue);
+        padding: 8px 15px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    .info-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border: 1px solid #e1e8ed;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .info-item-title {
+        font-weight: bold;
+        color: var(--primary-blue);
+        margin-bottom: 8px;
+        font-size: 1rem;
+    }
+
+    .info-item p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    /* 手機版響應式 */
+    @media (max-width: 600px) {
+        .game-area {
+            width: 250px;
+            height: 250px;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+        }
+        .info-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Header 區域 -->
+    <header class="header">
+        <h1>🌿 樂活指尖輪盤 🌿</h1>
+        <p>跟著指針，開啟今日健康新生活！</p>
+    </header>
+
+    <!-- 輪盤遊戲區域 -->
+    <div class="game-area">
+        <div class="pointer"></div> <!-- 固定指針 -->
+        <div class="wheel" id="wheel">
+            <div class="wheel-inner"></div>
+        </div>
+        <button class="center-button" id="spinBtn">GO!</button>
+    </div>
+
+    <!-- 結果顯示區域 -->
+    <div class="result-display" id="resultDisplay">
+        <div class="result-title">🎯 今日樂活任務：</div>
+        <div class="result-content" id="resultContent">（旋轉輪盤來獲取任務）</div>
+    </div>
+
+    <!-- 功能與理念說明區 (參考原圖「懒人包」概念) -->
+    <main class="info-panel">
+        <div class="info-title">關於「樂活指尖輪盤」</div>
+        <ul class="info-list">
+            <li class="info-item">
+                <div class="info-item-title">💚 健康生活建議</div>
+                <p>原圖用於隨機分組和懲罰，這裡轉化為每日「健康小挑戰」，讓你更輕鬆體驗 LOHAS 生活。</p>
+            </li>
+            <li class="info-item">
+                <div class="info-item-title">🔄 隨機公平探索</div>
+                <p>原圖強調的「隨機公平」，在這裡幫助你隨機體驗不同的健康活動，打破生活常規。</p>
+            </li>
+            <li class="info-item">
+                <div class="info-item-title">👥 多人同樂 (新玩法)</div>
+                <p>除了獨自旋轉，也可以像原圖一樣與家人朋友一起，誰轉到誰就執行今日樂活任務。</p>
+            </li>
+            <li class="info-item">
+                <div class="info-item-title">⚠️ 娛樂為主，享受當下</div>
+                <p>呼應原圖「不適合正式決策」，本網頁任務僅供娛樂與參考，請在享受樂活的過程中保持輕鬆心情！</p>
+            </li>
+        </ul>
+    </main>
+
+    <script>
+        const wheel = document.getElementById('wheel');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const resultContent = document.getElementById('resultContent');
+
+        // 樂活任務清單 (對應 conic-gradient 的區塊)
+        // 順序：綠、橘、黃、紫、藍、紅 (與 conic-gradient 角度對應)
+        const lohasTasks = [
+            "🌿 綠色任務：去附近的公園散步 30 分鐘，享受芬多精！",
+            "🍊 橘色任務：嘗試一種你沒吃過的健康水果或蔬菜！",
+            "💛 黃色任務：做 15 分鐘的冥想或深呼吸練習，讓心情歸零！",
+            "💜 紫色任務：打電話給一位老朋友，分享快樂的事！",
+            "💙 藍色任務：今天不滑手機 1 小時，專注於享受當下生活！",
+            "🔴 紅色任務：跟家人或朋友一起做一次簡單的伸展操！"
+        ];
+
+        let isSpinning = false;
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            // 隨機旋轉角度 (多轉幾圈 + 最後隨機角度)
+            const randomRotation = 1440 + Math.floor(Math.random() * 360); 
+            
+            // 執行旋轉動畫
+            wheel.style.transform = `rotate(${randomRotation}deg)`;
+
+            // 旋轉期間隱藏結果
+            resultDisplay.style.display = 'none';
+
+            // 等待動畫結束 (3秒)
+            setTimeout(() => {
+                isSpinning = false;
+
+                // 計算最後停止在哪個區塊 (0~359度)
+                // 由於指針在上方，我們需要計算 conic-gradient 的角度與 rotate 的角度
+                // 計算方法：(總角度 - 總旋轉角度 + 指針對齊角度) % 360
+                const finalAngle = (360 - (randomRotation % 360) + 0) % 360; // 0度指針在最上方
+                const taskIndex = Math.floor(finalAngle / 60); // 每個區塊 60度 (6格)
+
+                // 顯示任務結果
+                resultContent.textContent = lohasTasks[taskIndex];
+                resultDisplay.style.display = 'block';
+
+            }, 3000); // 對應 CSS 的 transition 3s
+        });
+    </script>
+</body>
+</html>
