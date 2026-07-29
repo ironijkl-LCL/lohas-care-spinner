@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>樂活指尖輪盤 - 探索健康生活！</title>
+<title>12格樂活心聲指尖輪盤 - 分享健康與快樂</title>
 <style>
     :root {
-        --primary-blue: #1e88e5;
-        --secondary-blue: #bbdefb;
-        --lohas-green: #66bb6a;
-        --lohas-orange: #ffa726;
-        --lohas-yellow: #fff176;
-        --lohas-purple: #ba68c8;
-        --text-dark: #333;
-        --bg-color: #f4f6f9;
+        --primary-green: #2e7d32;
+        --secondary-green: #a5d6a7;
+        --text-dark: #2c3e50;
+        --text-muted: #666;
+        --bg-color: #f0f4f1;
         --card-bg: #ffffff;
+        --border-color: #dcedc8;
+        
+        /* 玻璃擬態 WhatsApp 按鈕專用 */
+        --wa-emerald-glow: rgba(16, 185, 129, 0.45);
+        --glass-bg: rgba(255, 255, 255, 0.3);
+        --glass-border: rgba(255, 255, 255, 0.5);
     }
 
     * {
@@ -32,6 +35,7 @@
         flex-direction: column;
         align-items: center;
         padding: 20px;
+        padding-bottom: 100px;
     }
 
     /* 頂部標題 */
@@ -39,252 +43,341 @@
         width: 100%;
         max-width: 800px;
         text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
         background: var(--card-bg);
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        padding: 25px 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(46, 125, 50, 0.08);
+        border: 1px solid var(--border-color);
     }
 
     .header h1 {
-        color: var(--primary-blue);
-        font-size: 1.8rem;
-        margin-bottom: 5px;
+        color: var(--primary-green);
+        font-size: 2rem;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
     }
 
     .header p {
         color: var(--text-muted);
-        font-size: 1rem;
+        font-size: 1.1rem;
     }
 
     /* 輪盤遊戲區域 */
     .game-area {
         position: relative;
-        width: 300px;
-        height: 300px;
+        width: 340px;
+        height: 340px;
         margin-bottom: 30px;
         display: flex;
         justify-content: center;
         align-items: center;
     }
 
-    /* 圓形輪盤 */
-    .wheel {
+    .wheel-container {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         position: relative;
         overflow: hidden;
-        border: 5px solid #fff;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        transition: transform 3s ease-out; /* 旋轉動畫 */
+        border: 6px solid #ffffff;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        transition: transform 4s cubic-bezier(0.15, 0.9, 0.2, 1);
     }
 
-    /* 輪盤分區 (使用多個圓錐漸變模擬) */
-    .wheel-inner {
+    /* 12 格圓形輪盤 */
+    .wheel {
         width: 100%;
         height: 100%;
-        background: conic-gradient(
-            var(--lohas-green) 0deg 60deg,
-            var(--lohas-orange) 60deg 120deg,
-            var(--lohas-yellow) 120deg 180deg,
-            var(--lohas-purple) 180deg 240deg,
-            var(--primary-blue) 240deg 300deg,
-            #ef5350 300deg 360deg
-        );
+        border-radius: 50%;
+        position: relative;
     }
 
-    /* 中央指針 (固定不動) */
+    /* 頂部指針 */
     .pointer {
         position: absolute;
-        top: -15px; /* 指針在上方 */
+        top: -18px;
         left: 50%;
         transform: translateX(-50%);
         width: 0;
         height: 0;
-        border-left: 15px solid transparent;
-        border-right: 15px solid transparent;
-        border-top: 30px solid #ef5350; /* 指針顏色 */
-        z-index: 10;
+        border-left: 16px solid transparent;
+        border-right: 16px solid transparent;
+        border-top: 32px solid #e53935;
+        z-index: 20;
+        filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
     }
 
     /* 中央按鈕 */
     .center-button {
         position: absolute;
-        width: 60px;
-        height: 60px;
-        background: #fff;
+        width: 70px;
+        height: 70px;
+        background: #ffffff;
         border-radius: 50%;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         display: flex;
         justify-content: center;
         align-items: center;
         font-weight: bold;
-        color: var(--primary-blue);
+        color: var(--primary-green);
         cursor: pointer;
-        border: none;
-        font-size: 1.1rem;
-        z-index: 11;
-        transition: transform 0.1s;
+        border: 3px solid var(--secondary-green);
+        font-size: 1.2rem;
+        z-index: 21;
+        transition: transform 0.1s ease;
     }
 
     .center-button:active {
-        transform: translate(-50%, -50%) scale(0.95);
+        transform: translate(-50%, -50%) scale(0.92);
     }
 
     /* 結果顯示區域 */
     .result-display {
         width: 100%;
-        max-width: 600px;
+        max-width: 650px;
         background: var(--card-bg);
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
         text-align: center;
-        margin-bottom: 20px;
-        border: 2px solid var(--border-color);
-        display: none; /* 預設隱藏 */
+        margin-bottom: 25px;
+        border: 2px solid var(--secondary-green);
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .result-title {
         font-weight: bold;
-        color: var(--primary-blue);
-        margin-bottom: 10px;
-        font-size: 1.2rem;
+        color: var(--primary-green);
+        margin-bottom: 8px;
+        font-size: 1.3rem;
     }
 
     .result-content {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
         color: var(--text-dark);
+        font-weight: 600;
+        line-height: 1.5;
     }
 
-    /* 功能說明區 (參考原圖結構) */
-    .info-panel {
+    /* 12格心聲主題對照卡片 */
+    .topics-panel {
         width: 100%;
         max-width: 800px;
         background: var(--card-bg);
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     }
 
-    .info-title {
+    .topics-title {
         font-weight: bold;
         color: white;
-        background: var(--primary-blue);
-        padding: 8px 15px;
+        background: var(--primary-green);
+        padding: 8px 18px;
         border-radius: 8px;
         display: inline-block;
-        margin-bottom: 15px;
-        font-size: 1rem;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
     }
 
-    .info-list {
-        list-style: none;
+    .topics-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
     }
 
-    .info-item {
-        background: #f8fafc;
-        border: 1px solid #e1e8ed;
-        padding: 15px;
-        border-radius: 8px;
+    .topic-card {
+        background: #f9fbf9;
+        border: 1px solid var(--border-color);
+        padding: 12px 15px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
 
-    .info-item-title {
+    .topic-badge {
+        background: var(--secondary-green);
+        color: var(--primary-green);
         font-weight: bold;
-        color: var(--primary-blue);
-        margin-bottom: 8px;
-        font-size: 1rem;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        flex-shrink: 0;
     }
 
-    .info-item p {
-        font-size: 0.9rem;
-        color: var(--text-muted);
+    /* Floating 3D Glassmorphism WhatsApp Button */
+    .whatsapp-glass-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        z-index: 999;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1.5px solid var(--glass-border);
+        box-shadow: 
+            0 10px 25px rgba(0, 0, 0, 0.08),
+            0 0 20px var(--wa-emerald-glow),
+            inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    /* 手機版響應式 */
+    .whatsapp-glass-btn:hover {
+        transform: translateY(-6px) scale(1.05);
+        box-shadow: 
+            0 15px 30px rgba(0, 0, 0, 0.12),
+            0 0 30px rgba(16, 185, 129, 0.7),
+            inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .wa-icon {
+        width: 34px;
+        height: 34px;
+        fill: #10b981;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
     @media (max-width: 600px) {
-        .game-area {
-            width: 250px;
-            height: 250px;
-        }
-        .header h1 {
-            font-size: 1.5rem;
-        }
-        .info-list {
-            grid-template-columns: 1fr;
-        }
+        .game-area { width: 280px; height: 280px; }
+        .header h1 { font-size: 1.6rem; }
+        .whatsapp-glass-btn { bottom: 20px; right: 20px; width: 55px; height: 55px; border-radius: 16px; }
+        .wa-icon { width: 28px; height: 28px; }
     }
 </style>
 </head>
 <body>
 
-    <!-- Header 區域 -->
+    <!-- 標題區 -->
     <header class="header">
-        <h1>🌿 樂活指尖輪盤 🌿</h1>
-        <p>跟著指針，開啟今日健康新生活！</p>
+        <h1>🌿 12格樂活心聲指尖輪盤 🌿</h1>
+        <p>轉動輪盤，開啟身心靈對話，與身友分享生活美好的點滴！</p>
     </header>
 
-    <!-- 輪盤遊戲區域 -->
+    <!-- 輪盤遊戲區 -->
     <div class="game-area">
-        <div class="pointer"></div> <!-- 固定指針 -->
-        <div class="wheel" id="wheel">
-            <div class="wheel-inner"></div>
+        <div class="pointer"></div>
+        <div class="wheel-container" id="wheelContainer">
+            <canvas id="wheelCanvas" width="340" height="340"></canvas>
         </div>
-        <button class="center-button" id="spinBtn">GO!</button>
+        <button class="center-button" id="spinBtn">轉！</button>
     </div>
 
-    <!-- 結果顯示區域 -->
+    <!-- 結果顯示區 -->
     <div class="result-display" id="resultDisplay">
-        <div class="result-title">🎯 今日樂活任務：</div>
-        <div class="result-content" id="resultContent">（旋轉輪盤來獲取任務）</div>
+        <div class="result-title">💬 今日樂活分享題目：</div>
+        <div class="result-content" id="resultContent">（按下「轉！」開始抽選心聲主題）</div>
     </div>
 
-    <!-- 功能與理念說明區 (參考原圖「懒人包」概念) -->
-    <main class="info-panel">
-        <div class="info-title">關於「樂活指尖輪盤」</div>
-        <ul class="info-list">
-            <li class="info-item">
-                <div class="info-item-title">💚 健康生活建議</div>
-                <p>原圖用於隨機分組和懲罰，這裡轉化為每日「健康小挑戰」，讓你更輕鬆體驗 LOHAS 生活。</p>
-            </li>
-            <li class="info-item">
-                <div class="info-item-title">🔄 隨機公平探索</div>
-                <p>原圖強調的「隨機公平」，在這裡幫助你隨機體驗不同的健康活動，打破生活常規。</p>
-            </li>
-            <li class="info-item">
-                <div class="info-item-title">👥 多人同樂 (新玩法)</div>
-                <p>除了獨自旋轉，也可以像原圖一樣與家人朋友一起，誰轉到誰就執行今日樂活任務。</p>
-            </li>
-            <li class="info-item">
-                <div class="info-item-title">⚠️ 娛樂為主，享受當下</div>
-                <p>呼應原圖「不適合正式決策」，本網頁任務僅供娛樂與參考，請在享受樂活的過程中保持輕鬆心情！</p>
-            </li>
-        </ul>
+    <!-- 12個主題列表 -->
+    <main class="topics-panel">
+        <div class="topics-title">12 樂活心聲主題總覽</div>
+        <div class="topics-grid" id="topicsGrid">
+            <!-- 由 JavaScript 動態生成 -->
+        </div>
     </main>
 
+    <!-- WhatsApp 3D 玻璃擬態浮動按鈕 -->
+    <a href="https://wa.me/" class="whatsapp-glass-btn" target="_blank" aria-label="Share via WhatsApp" title="將心聲分享給 WhatsApp 好友">
+        <svg class="wa-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.1-3.2-5.5-.3-8.5 2.4-11.2 2.5-2.6 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.2 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    </a>
+
     <script>
-        const wheel = document.getElementById('wheel');
+        // 12 個樂活心聲主題與色彩配置
+        const lohasTopics = [
+            { id: 1, title: "🥬 舒食體驗", text: "分享近一週吃過最讓身體無負擔的一道美味蔬食或健康料理。", color: "#81C784" },
+            { id: 2, title: "🏃 活力動一動", text: "分享一個你最喜歡的日常運動（如散步、太極、拉筋）或健身小技巧。", color: "#FFB74D" },
+            { id: 3, title: "🙏 感恩時刻", text: "說出一件今天或最近讓你心中充滿感謝的小事。", color: "#FFF176" },
+            { id: 4, title: "🌸 心靈放鬆", text: "當你感到壓力或疲憊時，最有效的舒壓或放空方法是什麼？", color: "#BA68C8" },
+            { id: 5, title: "☀️ 陽光回憶", text: "分享一段過去帶給你無限溫暖或快樂的大自然之旅或戶外經驗。", color: "#64B5F6" },
+            { id: 6, title: "♻️ 綠色生活", text: "你在日常生活中做了哪一件支持環保、減塑或永續的小行動？", color: "#4DB6AC" },
+            { id: 7, title: "🎵 樂活音符", text: "分享一首能讓你心情變好、放鬆沈靜的音樂或歌曲。", color: "#E57373" },
+            { id: 8, title: "📖 學習成長", text: "最近學到了什麼有意思的新知識、新興趣或手作技巧？", color: "#AED581" },
+            { id: 9, title: "🤝 溫心互動", text: "分享最近與家人、朋友或鄰居之間一次讓你感到溫暖的互動。", color: "#FF8A65" },
+            { id: 10, title: "😴 睡眠優化", text: "你有什麼能讓自己睡得更香甜、睡前更放鬆的獨門儀式嗎？", color: "#9575CD" },
+            { id: 11, title: "☕ 慢活時光", text: "如果有一整天完全屬於自己的慢活時間，你最想怎麼度過？", color: "#4DD0E1" },
+            { id: 12, title: "🌈 展望祝福", text: "給當下的自己或在場的朋友一句滿載能量的祝福話語！", color: "#FD79A8" }
+        ];
+
+        // 渲染 12 格 Canvas 輪盤
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const numSegments = 12;
+        const segmentAngle = (2 * Math.PI) / numSegments;
+        const radius = canvas.width / 2;
+
+        function drawWheel() {
+            for (let i = 0; i < numSegments; i++) {
+                const startAngle = i * segmentAngle - Math.PI / 2;
+                const endAngle = startAngle + segmentAngle;
+
+                // 畫扇形
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 5, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = lohasTopics[i].color;
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // 畫文字/數字標示
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(startAngle + segmentAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#2c3e50";
+                ctx.font = "bold 13px sans-serif";
+                ctx.fillText(`${i + 1}. ${lohasTopics[i].title.split(" ")[1] || lohasTopics[i].title}`, radius - 20, 5);
+                ctx.restore();
+            }
+        }
+
+        drawWheel();
+
+        // 動態生成 12 個主題總覽卡片
+        const topicsGrid = document.getElementById('topicsGrid');
+        lohasTopics.forEach(topic => {
+            const card = document.createElement('div');
+            card.className = 'topic-card';
+            card.innerHTML = `
+                <div class="topic-badge" style="background-color:${topic.color}">${topic.id}</div>
+                <div><strong>${topic.title}</strong></div>
+            `;
+            topicsGrid.appendChild(card);
+        });
+
+        // 控制旋轉邏輯
+        const wheelContainer = document.getElementById('wheelContainer');
         const spinBtn = document.getElementById('spinBtn');
         const resultDisplay = document.getElementById('resultDisplay');
         const resultContent = document.getElementById('resultContent');
-
-        // 樂活任務清單 (對應 conic-gradient 的區塊)
-        // 順序：綠、橘、黃、紫、藍、紅 (與 conic-gradient 角度對應)
-        const lohasTasks = [
-            "🌿 綠色任務：去附近的公園散步 30 分鐘，享受芬多精！",
-            "🍊 橘色任務：嘗試一種你沒吃過的健康水果或蔬菜！",
-            "💛 黃色任務：做 15 分鐘的冥想或深呼吸練習，讓心情歸零！",
-            "💜 紫色任務：打電話給一位老朋友，分享快樂的事！",
-            "💙 藍色任務：今天不滑手機 1 小時，專注於享受當下生活！",
-            "🔴 紅色任務：跟家人或朋友一起做一次簡單的伸展操！"
-        ];
 
         let isSpinning = false;
 
@@ -292,30 +385,33 @@
             if (isSpinning) return;
             isSpinning = true;
 
-            // 隨機旋轉角度 (多轉幾圈 + 最後隨機角度)
+            // 隨機旋轉角度：基本 4 圈 (1440度) + 隨機角度
             const randomRotation = 1440 + Math.floor(Math.random() * 360); 
-            
-            // 執行旋轉動畫
-            wheel.style.transform = `rotate(${randomRotation}deg)`;
-
-            // 旋轉期間隱藏結果
+            wheelContainer.style.transform = `rotate(${randomRotation}deg)`;
             resultDisplay.style.display = 'none';
 
-            // 等待動畫結束 (3秒)
             setTimeout(() => {
                 isSpinning = false;
 
-                // 計算最後停止在哪個區塊 (0~359度)
-                // 由於指針在上方，我們需要計算 conic-gradient 的角度與 rotate 的角度
-                // 計算方法：(總角度 - 總旋轉角度 + 指針對齊角度) % 360
-                const finalAngle = (360 - (randomRotation % 360) + 0) % 360; // 0度指針在最上方
-                const taskIndex = Math.floor(finalAngle / 60); // 每個區塊 60度 (6格)
+                // 計算指針停留在哪一格
+                // 指針在正上方 (-90度)，旋轉過後計算角度落點
+                const actualDegrees = randomRotation % 360;
+                const degreesPerSegment = 360 / numSegments;
+                
+                // 正確計算頂部指針所指的 segment 索引
+                const targetDegree = (360 - actualDegrees) % 360;
+                const selectedIndex = Math.floor(targetDegree / degreesPerSegment);
 
-                // 顯示任務結果
-                resultContent.textContent = lohasTasks[taskIndex];
+                const topic = lohasTopics[selectedIndex];
+                resultContent.innerHTML = `
+                    <div style="color: ${topic.color === '#FFF176' ? '#d4a017' : topic.color}; font-size: 1.4rem; margin-bottom: 5px;">
+                        ${topic.title}
+                    </div>
+                    <div>${topic.text}</div>
+                `;
                 resultDisplay.style.display = 'block';
 
-            }, 3000); // 對應 CSS 的 transition 3s
+            }, 4000); // 對應 4 秒動畫
         });
     </script>
 </body>
